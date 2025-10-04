@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feliz Cumpleaños Dayana</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            overflow: hidden;
+            background: linear-gradient(135deg, #ffb6c1 0%, #ffc0cb 50%, #ffb6c1 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .container {
+            text-align: center;
+            position: relative;
+            z-index: 10;
+        }
+
+        .cake-container {
+            position: relative;
+            margin-bottom: 30px;
+            animation: fadeIn 1s ease-in;
+        }
+
+        .cake {
+            width: 160px;
+            height: 120px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        /* Capa inferior del pastel */
+        .cake-layer-bottom {
+            width: 140px;
+            height: 50px;
+            background: linear-gradient(to bottom, #6b5442 0%, #5a4535 100%);
+            border-radius: 8px;
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+            animation: layerAppear 0.6s ease-out 0.3s backwards;
+        }
+
+        /* Capa superior del pastel */
+        .cake-layer-top {
+            width: 120px;
+            height: 45px;
+            background: linear-gradient(to bottom, #7d5a3f 0%, #6b4a36 100%);
+            border-radius: 8px;
+            position: absolute;
+            bottom: 45px;
+            left: 50%;
+            transform: translateX(-50%);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.25);
+            animation: layerAppear 0.6s ease-out 0.7s backwards;
+        }
+
+        /* Crema entre capas */
+        .cream-middle {
+            width: 145px;
+            height: 15px;
+            background: linear-gradient(to bottom, #fff 0%, #f5f5dc 100%);
+            position: absolute;
+            bottom: 43px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            animation: creamAppear 0.5s ease-out 0.6s backwards;
+        }
+
+        /* Crema superior */
+        .cream-top {
+            width: 130px;
+            height: 18px;
+            background: linear-gradient(to bottom, #fff 0%, #f5f5dc 100%);
+            position: absolute;
+            bottom: 88px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 8px;
+            box-shadow: 0 -3px 8px rgba(0,0,0,0.15);
+            animation: creamAppear 0.5s ease-out 1s backwards;
+        }
+
+        .frosting-drip {
+            position: absolute;
+            width: 12px;
+            background: #f5f5dc;
+            border-radius: 0 0 8px 8px;
+            top: 15px;
+            animation: dripFall 0.8s ease-out backwards;
+        }
+
+        .drip1 { left: 10px; height: 18px; animation-delay: 1.2s; }
+        .drip2 { left: 35px; height: 22px; animation-delay: 1.3s; }
+        .drip3 { left: 59px; height: 16px; animation-delay: 1.25s; }
+        .drip4 { left: 83px; height: 20px; animation-delay: 1.35s; }
+        .drip5 { right: 10px; height: 17px; animation-delay: 1.28s; }
+
+        /* Decoración de fresa en la parte superior */
+        .strawberry {
+            width: 18px;
+            height: 20px;
+            background: linear-gradient(135deg, #ff6b6b 0%, #c92a2a 100%);
+            border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+            position: absolute;
+            bottom: 108px;
+            right: 20px;
+            animation: decorAppear 0.4s ease-out 1.4s backwards;
+        }
+
+        .strawberry::before {
+            content: '';
+            width: 12px;
+            height: 6px;
+            background: #51cf66;
+            position: absolute;
+            top: -3px;
+            left: 50%;
+            transform: translateX(-50%);
+            clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+        }
+
+        @keyframes layerAppear {
+            from { 
+                transform: translateX(-50%) translateY(50px);
+                opacity: 0;
+            }
+            to { 
+                transform: translateX(-50%) translateY(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes creamAppear {
+            from {
+                transform: translateX(-50%) scaleY(0);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(-50%) scaleY(1);
+                opacity: 1;
+            }
+        }
+
+        @keyframes dripFall {
+            from {
+                height: 0;
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes decorAppear {
+            from {
+                transform: scale(0) rotate(-180deg);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1) rotate(0deg);
+                opacity: 1;
+            }
+        }
+
+        .candle {
+            width: 12px;
+            height: 45px;
+            background: linear-gradient(to bottom, #f5f5dc 0%, #f5f5dc 70%, #ffeb3b 70%);
+            position: absolute;
+            bottom: 106px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 3px 3px 0 0;
+            animation: candleAppear 0.5s ease-in 1.6s backwards;
+        }
+
+        .flame {
+            width: 15px;
+            height: 20px;
+            background: radial-gradient(ellipse at center, #ffeb3b 0%, #ff9800 50%, transparent 70%);
+            position: absolute;
+            bottom: 151px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            animation: flicker 0.3s ease-in-out infinite alternate, candleAppear 0.5s ease-in 1.6s backwards;
+            filter: blur(1px);
+        }
+
+        .flame::after {
+            content: '';
+            position: absolute;
+            width: 8px;
+            height: 12px;
+            background: radial-gradient(ellipse at center, #fff 0%, #ffeb3b 40%, transparent 70%);
+            top: 2px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 50%;
+        }
+
+        h1 {
+            color: #c71585;
+            font-size: 3em;
+            margin: 20px 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+            animation: fadeIn 1.5s ease-in 0.5s backwards;
+        }
+
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(-100vh) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0.5;
+            }
+        }
+
+        @keyframes flicker {
+            0% { transform: translateX(-50%) scaleY(1); }
+            100% { transform: translateX(-50%) scaleY(1.1); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes candleAppear {
+            from { transform: translateX(-50%) translateY(20px); opacity: 0; }
+            to { transform: translateX(-50%) translateY(0); opacity: 1; }
+        }
+
+        .message {
+            color: #c71585;
+            font-size: 1.2em;
+            font-style: italic;
+            margin-top: 20px;
+            animation: fadeIn 2s ease-in 1s backwards;
+        }
+
+        .hidden-message {
+            color: #c71585;
+            font-size: 1.1em;
+            font-style: italic;
+            margin-top: 15px;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 1s ease-out;
+        }
+
+        .hidden-message.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .click-hint {
+            color: #c71585;
+            font-size: 0.9em;
+            margin-top: 30px;
+            animation: pulse 2s ease-in-out infinite;
+            opacity: 0.7;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="cake-container" onclick="blowCandle()">
+            <div class="cake">
+                <div class="cake-layer-bottom"></div>
+                <div class="cream-middle"></div>
+                <div class="cake-layer-top"></div>
+                <div class="cream-top">
+                    <div class="frosting-drip drip1"></div>
+                    <div class="frosting-drip drip2"></div>
+                    <div class="frosting-drip drip3"></div>
+                    <div class="frosting-drip drip4"></div>
+                    <div class="frosting-drip drip5"></div>
+                </div>
+                <div class="strawberry"></div>
+                <div class="candle" id="candle"></div>
+                <div class="flame" id="flame"></div>
+            </div>
+        </div>
+        <h1>¡Feliz Cumpleaños Dayana!</h1>
+        <p class="message">Que este día esté lleno de amor y alegría ❤️</p>
+        <p class="hidden-message" id="hiddenMessage">Hoy celebramos tu vida, que es un regalo para todos nosotros. 🎁</p>
+        <p class="hidden-message" id="hiddenMessage2">Que cada llama apagada se convierta en un nuevo sueño cumplido. ✨</p>
+        <p class="click-hint" id="hint">Haz click en la vela para apagarla</p>
+    </div>
+
+    <script>
+        // Crear confeti
+        function createConfetti() {
+            const colors = ['#ffb6c1', '#ff69b4', '#ffc0cb', '#fff', '#ffb3d9', '#ff85c1'];
+            for (let i = 0; i < 50; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = Math.random() * 100 + '%';
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                confetti.style.animationDelay = Math.random() * 2 + 's';
+                document.body.appendChild(confetti);
+            }
+        }
+
+        let candleBlown = false;
+
+        function blowCandle() {
+            if (candleBlown) return;
+            
+            const flame = document.getElementById('flame');
+            const candle = document.getElementById('candle');
+            const hint = document.getElementById('hint');
+            const hiddenMessage = document.getElementById('hiddenMessage');
+            const hiddenMessage2 = document.getElementById('hiddenMessage2');
+            
+            flame.style.animation = 'none';
+            flame.style.opacity = '0';
+            hint.style.display = 'none';
+            
+            // Mostrar mensajes ocultos con diferentes tiempos
+            setTimeout(() => {
+                hiddenMessage.classList.add('show');
+            }, 500);
+            
+            setTimeout(() => {
+                hiddenMessage2.classList.add('show');
+            }, 1200);
+            
+            candleBlown = true;
+            
+            // Crear más confeti al apagar la vela
+            for (let i = 0; i < 30; i++) {
+                setTimeout(() => createConfetti(), i * 50);
+            }
+        }
+
+        // Inicializar confeti
+        createConfetti();
+    </script>
+</body>
+</html>
